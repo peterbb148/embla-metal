@@ -15,7 +15,7 @@ public enum ModelStore {
 
     static var hfHome: URL {
         if let h = ProcessInfo.processInfo.environment["HF_HOME"], !h.isEmpty { return URL(fileURLWithPath: (h as NSString).expandingTildeInPath) }
-        return FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".cache/huggingface")
+        return URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent(".cache/huggingface")
     }
 
     static func repoDir(_ repo: String) -> URL {

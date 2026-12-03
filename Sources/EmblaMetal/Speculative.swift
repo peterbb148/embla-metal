@@ -204,7 +204,10 @@ extension Engine {
         return sizes.map { T in
             var best = Double.infinity
             for _ in 0 ..< reps {
-                let toks = (0 ..< T).map { (known.count > p0 - 1 - $0 && p0 - 1 - $0 >= 0) ? known[max(0, p0 - 1 - $0)] : 13 }
+                let toks: [Int] = (0 ..< T).map { offset in
+                    let index = p0 - 1 - offset
+                    return known.indices.contains(index) ? known[index] : 13
+                }
                 best = min(best, verifyChunk(p0: p0, tokens: toks).gpu)
                 known.removeLast(known.count - p0)
             }
